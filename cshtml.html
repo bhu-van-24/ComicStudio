@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📚ComicStudio. - Digital Comic Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wt.css">
+</head>
+
+<body onload="showPage('home')">
+  <header>
+    <h1>☯Welcome to ComicStudio.</h1>
+    <p>Get Ready To Witness The Vast World Of Comics.</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showPage('register', this)">Register</a>
+    <a href="#" onclick="showPage('login', this)">Login</a>
+    <a href="#" onclick="showPage('home', this)">Home</a>
+    <a href="#" onclick="showPage('catalogue', this)">Catalogue</a>
+    <a href="#" onclick="showPage('cart', this)">Cart</a>
+    <a href="#" onclick="showPage('payment', this)">Payment</a>
+  </nav>
+
+  <main id="home">
+    <h2>📖 Explore the World of Comic</h2>
+    <p>Find your next favorite Comic from our curated selection of Genres.</p>
+  </main>
+
+  <main id="register" class="hidden">
+    <h2>📝 Create Your Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required><br>
+      <input type="password" placeholder="Password" required><br>
+      <input type="email" placeholder="Email" required><br>
+      <input type="tel" placeholder="Phone Number" required><br>
+      <textarea placeholder="Address"></textarea><br>
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <main id="login" class="hidden">
+    <h2>🔐 Login</h2>
+    <form>
+      <input type="text" placeholder="Username" required><br>
+      <input type="password" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+      <button type="reset">Reset</button>
+    </form>
+  </main>
+
+  <main id="catalogue" class="hidden">
+    <h2>📚 Comics Catalogue</h2>
+    <div class="catalogue">
+      <div class="book">
+        <img src="https://i.pinimg.com/736x/e4/64/75/e464758d26a1cd32a216404e5bc02a11.jpg" alt="Web Technologies">
+        <h3>Naruto</h3>
+        <p>Price: ₹400</p>
+        <button onclick="addToCart('Naruto', 400)">Add to Cart</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXq8Q4cDhKgifySWhWaF2xejpHGCYjGoca2Q&s" alt="Operating Systems">
+        <h3>Demon Slayer</h3>
+        <p>Price: ₹500</p>
+        <button onclick="addToCart('Demon Slayer', 500)">Add to Cart</button>
+      </div>
+
+      <div class="book">
+        <img src="https://m.media-amazon.com/images/I/71gwFZFpusL._AC_UF1000,1000_QL80_.jpg" alt="Computer Networks">
+        <h3>One Piece</h3>
+        <p>Price: ₹450</p>
+        <button onclick="addToCart('One Piece', 450)">Add to Cart</button>
+      </div>
+
+      <div class="book">
+        <img src="https://play-lh.googleusercontent.com/w_jj4cm0qhxg7tjFopS9lS1qgFTyJeHsEkt7svlYR5huhbYMwXb50z5xYxy6oxT5OZlg" alt="Entrepreneurship Development">
+        <h3>Death Note</h3>
+        <p>Price: ₹350</p>
+        <button onclick="addToCart('Death Note', 350)">Add to Cart</button>
+      </div>
+
+      <div class="book">
+        <img src="https://i.pinimg.com/736x/8b/3e/9c/8b3e9c7953d6cdc568b288bdf25b4f10.jpg" alt="Fundamentals of AI">
+        <h3>Bleach</h3>
+        <p>Price: ₹550</p>
+        <button onclick="addToCart('Bleach', 550)">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="cart" class="hidden">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items"></div>
+    <div id="cart-total"></div>
+    <button onclick="showPage('payment')">Proceed to Payment</button>
+  </main>
+
+  <main id="payment" class="hidden">
+    <h2>💳 Payment</h2>
+    <div id="payment-total"></div>
+    <form onsubmit="completePayment(event)">
+      <label>Select Card Type:</label><br>
+      <select required>
+        <option value="">Select</option>
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+      </select><br><br>
+      <input type="text" placeholder="Card Number" required><br>
+      <input type="text" placeholder="Name on Card" required><br>
+      <input type="text" placeholder="Expiry (MM/YY)" required><br>
+      <input type="password" placeholder="CVV" required><br><br>
+      <button type="submit">Pay Now</button>
+    </form>
+  </main>
+
+  <script src="wt.js"></script>
+</body>
+</html>
